@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertidor YouTube a MP3 (Local)</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 80px;
+    }
+    input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎵 Convertidor YouTube a MP3 (Uso local)</h1>
+  <input type="text" id="url" placeholder="Pega aquí el enlace de YouTube">
+  <br>
+  <button onclick="descargar()">Descargar MP3</button>
+
+  <p id="mensaje"></p>
+
+  <script>
+    async function descargar() {
+      const url = document.getElementById('url').value;
+      const mensaje = document.getElementById('mensaje');
+      if (!url) {
+        mensaje.innerText = 'Por favor, pega un enlace válido.';
+        return;
+      }
+      mensaje.innerText = 'Descargando... espera un momento ⏳';
+      try {
+        const respuesta = await fetch('http://127.0.0.1:5000/descargar', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ url })
+        });
+        const data = await respuesta.json();
+        if (data.exito) {
+          mensaje.innerText = '✅ ¡Listo! Archivo guardado en tu carpeta local.';
+        } else {
+          mensaje.innerText = '❌ Ocurrió un error: ' + data.error;
+        }
+      } catch (error) {
+        mensaje.innerText = '⚠️ No se pudo conectar al servidor local.';
+      }
+    }
+  </script>
+</body>
+</html>
