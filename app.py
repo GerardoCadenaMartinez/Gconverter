@@ -14,7 +14,7 @@ HTML = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Convertidor YouTube a MP3 (Local)</title>
+  <title>Convertidor YouTube a MP3 Gconverter</title>
   <style>
     body { font-family: Arial; text-align: center; margin-top: 80px; }
     input { width: 60%; padding: 10px; font-size: 16px; }
@@ -22,7 +22,7 @@ HTML = """<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>🎵 Convertidor YouTube a MP3 (Uso local)</h1>
+  <h1>🎵 Convertidor YouTube a MP3 Gconverter</h1>
   <input type="text" id="url" placeholder="Pega aquí el enlace de YouTube">
   <br>
   <button onclick="descargar()">Descargar MP3</button>
